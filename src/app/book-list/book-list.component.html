@@ -1,0 +1,32 @@
+<h2>Book List</h2>
+
+
+<app-add-book (bookAdded)="onBookAdded($event)"></app-add-book>
+
+<div class="book-container">
+  <div *ngFor="let book of books; let i = index" class="book-card">
+
+    <div class="book-title" style="font-weight: bold; font-size: 16px;">
+      {{ book.title }}
+    </div>
+    <div style="margin-bottom: 10px;">
+      by {{ book.author }} — {{ book.price | currency }}
+    </div>
+
+    <div class="book-actions" style="display: flex; gap: 10px;">
+      <button (click)="toggleDetails(book)"
+              style="background-color: green; color: white; border: none; padding: 5px 10px; border-radius: 4px;">
+        {{ book.showDetails ? 'Hide' : 'Show' }} Details
+      </button>
+      <button (click)="deleteBook(i)"
+              style="background-color: red; color: white; border: none; padding: 5px 10px; border-radius: 4px;">
+        Delete
+      </button>
+    </div>
+
+    <div *ngIf="book.showDetails" style="margin-top: 10px;">
+      <app-book-details [book]="book"></app-book-details>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<button (click)="showAddForm = !showAddForm">
+  {{ showAddForm ? 'Cancel' : '➕ Add Book' }}
+</button>
+
+<div *ngIf="showAddForm" style="margin: 15px 0;">
+  <input type="text" [(ngModel)]="newTitle" placeholder="Title" /><br/>
+  <input type="text" [(ngModel)]="newAuthor" placeholder="Author" /><br/>
+  <input type="number" [(ngModel)]="newPrice" placeholder="Price" /><br/>
+  <button (click)="addBookFromInputs()"
+          [disabled]="!newTitle || !newAuthor || !(newPrice!>0)">
+    Add
+  </button>
+</div>

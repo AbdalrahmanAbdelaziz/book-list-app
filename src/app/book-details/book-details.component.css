@@ -1,0 +1,56 @@
+.details {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin-top: 1rem;
+  border-left: 4px solid #3498db;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.details p {
+  margin: 0.5rem 0;
+  color: #34495e;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.details p strong {
+  color: #2c3e50;
+  font-weight: 600;
+  min-width: 80px;
+  display: inline-block;
+}
+
+.details p:last-child {
+  margin-bottom: 0;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover effect for the entire detail box */
+.details:hover {
+  background-color: #f1f3f5;
+  transition: background-color 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .details {
+    padding: 1rem;
+  }
+  
+  .details p {
+    font-size: 0.9rem;
+  }
+}
